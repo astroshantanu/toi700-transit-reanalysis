@@ -228,3 +228,52 @@ NEXT
 3. Limb-darkening priors from tables (decide and log).
 4. Fit b and d with the same code (move into src/).
 5. Still open from Phase 3: literature comparison table, blind BLS over 1-60 d.
+
+- Archive table for c saved 28 Nov (adds Kokori 2023, c only: P, T0, k, inclination, a/Rs).
+- Literature b for c is 0.89-0.90 in every source (Pass 2026: 0.8992 +- 0.0074); our fit gives
+  b ~ 0.90 and T14 = 1.399 h (Pass 2026: 1.399 h). The high-impact-parameter explanation for the
+  low BLS depth is therefore supported independently. Rodriguez delta = k^2 = 3290 ppm; our
+  fitted k^2 = 3267 ppm; BLS box depth 2425 ppm is lower because a box averages over ingress,
+  egress and limb darkening.
+- Period vs literature (bootstrap values, hand estimate): +0.12, -0.02, -1.20, -0.28, +0.39,
+  +0.20 sigma (Gilbert 2020, Rodriguez 2020, Gilbert 2023, Kokori 2023, Pass 2026, ExoFOP).
+  Pass 2026 T0 propagated 52 orbits: -0.5 min.
+- P precision (bootstrap): 7.5x and 5.2x tighter than Gilbert 2020 and Rodriguez 2020; 1.7x and
+  1.5x tighter than Gilbert 2023 and Kokori 2023; about 2x looser than Pass 2026.
+- Decision: Compare uses the bootstrap P and T0 (error includes sector-to-sector scatter; the
+  batman error assumes white noise) and batman for everything else.
+
+#### Errors: "For P and T0 the adopted error is the larger of the fit error (white noise) and the sector-bootstrap error. Other parameters use the batman posterior."
+#### a/R★ and inclination: 
+a/R★ and inclination are derived from the fitted stellar density and the period (Kepler's third law), so they carry the density prior. The fitted densities are tighter than the prior for b and c, so the data add some information, but these values are not independent of the prior. See the flat-prior test for c
+
+## Phase 4 tidy-up (29 Nov 2026)
+
+WHAT I DID
+- Added planet c archive values (Kokori 2023 is a new source, c only); c now appears in the comparison.
+- Extended the d chain from 15000 to 25000 steps: minimum chain/tau 74, half-chain drift <= 0.04,
+  36 of 36 walkers kept.
+- Updated BLS depths for the depth ladder to pass-2 values (b 449, d 645 ppm; c still the pass-1
+  value 2425 -> update).
+- Adopted P and T0 errors = larger of fit error (assumes white noise) and bootstrap error. The
+  bootstrap was larger in all six cases (1.8x b, 2.2x c, 1.5x d). Wired into mine(), the
+  comparison, the precision table and the workbook.
+- Planet radii: k x R*, with R* = 0.420 +/- 0.031 Rsun (Gilbert 2020) drawn per posterior sample:
+  b 0.962 +0.082 -0.077, c 2.624 +0.237 -0.214, d 1.169 +0.096 -0.093 R_earth. Error is mostly R*.
+- Workbook rebuilt (134 value rows, 92 comparison rows); README states the adopted errors, the
+  radii, and that a/Rs and inclination are tied to the density prior.
+
+RESULTS
+- Adopted errors change the period comparison: d vs Pass 2026 1.48 -> 1.01 sigma; b vs ExoFOP
+  -2.11 -> -1.76 sigma; c vs Gilbert 2023 -1.55 -> -1.37 sigma.
+- Precision of P vs Pass 2026: ours is 1.8x (b), 2.2x (c) and 5.6x (d) LOOSER (the white-noise
+  errors had hidden this).
+- Depth ladder: b and d have model mid-transit depth > k^2 ~ BLS box depth (low b, brighter
+  centre); c has k^2 > model mid-transit depth > BLS (b ~ 0.9).
+- Radii: Pass 2026 table implies R* ~ 0.41 Rsun, other papers ~ 0.42, so compare k, not Rp.
+
+NEXT
+1. Flat-density-prior runs, so a/Rs and inclination are independent of the density prior.
+2. c pass-2 BLS depth; check whether the T0 bootstrap error is limited by the BLS T0 grid.
+3. Limb-darkening priors, joint fit with shared density, blind BLS 1-60 d, injection-recovery,
+   move the batman code into src/, README and figures in the repo.
