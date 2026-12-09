@@ -1,0 +1,135 @@
+planet,param,source,value,up,dn,note
+b,P,Gilbert 2020,9.97701,0.00024,0.00028,
+b,P,Rodriguez 2020,9.97702,0.00024,0.00028,
+b,P,Gilbert 2023,9.977219,4.1e-05,3.8e-05,
+b,P,Pass 2026,9.97722,1.2e-05,1.2e-05,
+b,P,ExoFOP,9.97727296315733,2.3784049e-05,2.3784049e-05,
+b,P,This work (BLS bootstrap),9.977213503100815,2.232362004939148e-05,2.232362004939148e-05,bootstrap over whole sectors; error = (P84 - P16)/2
+b,P,This work (batman),9.977216219085005,2.232362004939148e-05,2.232362004939148e-05,emcee posterior median; error = larger of fit error (white noise) and bootstrap error
+b,T0,Gilbert 2020,1331.3547000000253,0.0048,0.0032,NASA Exoplanet Archive TC (BJD) minus 2457000
+b,T0,Rodriguez 2020,1490.9866999997757,0.0027,0.0029,NASA Exoplanet Archive TC (BJD) minus 2457000
+b,T0,Gilbert 2023,1880.0992999998853,0.0015,0.0016,NASA Exoplanet Archive TC (BJD) minus 2457000
+b,T0,Pass 2026,1880.099400000181,0.0012,0.0013,NASA Exoplanet Archive TC (BJD) minus 2457000
+b,T0,ExoFOP,1331.3496449999511,0.00190342,0.00190342,NASA Exoplanet Archive TC (BJD) minus 2457000
+b,T0,This work (BLS bootstrap),2658.322831761669,0.0015780408425598,0.0015780408425598,"BTJD, referenced to the middle of the data (not a paper's epoch)"
+b,T0,This work (batman),2658.323142496288,0.0015780408425598,0.0015780408425598,emcee posterior median; error = larger of fit error (white noise) and bootstrap error
+b,k,Gilbert 2020,0.0221,0.0011,0.0012,
+b,k,Rodriguez 2020,0.0224,0.001,0.0011,
+b,k,Gilbert 2023,0.01993,0.00082,0.00083,
+b,k,Pass 2026,0.0215,0.00062,0.00065,
+b,k,This work (batman),0.0210479457425478,0.0007706585773791,0.0007909580174387,"emcee posterior median, 16th-84th percentile"
+b,b,Gilbert 2020,0.2,0.19,0.14,
+b,b,Rodriguez 2020,0.21,0.19,0.15,
+b,b,Gilbert 2023,0.24,0.19,0.16,
+b,b,Pass 2026,0.23,0.12,0.14,
+b,b,This work (batman),0.2280354423100309,0.1808231458580244,0.1531704525924069,"emcee posterior median, 16th-84th percentile"
+b,T14_h,Gilbert 2020,2.15,0.15,0.7,
+b,T14_h,Rodriguez 2020,2.26,0.13,0.12,
+b,T14_h,Gilbert 2023,2.17,0.09,0.08,
+b,T14_h,Pass 2026,2.13,0.05,0.05,
+b,T14_h,ExoFOP,2.25836309963842,0.40294933,0.40294933,
+b,T14_h,This work (batman),2.16960851699851,0.0690632347061703,0.0531745186949503,"emcee posterior median, 16th-84th percentile"
+b,inc_deg,Gilbert 2020,89.67,0.23,0.32,
+b,inc_deg,Rodriguez 2020,89.66,0.24,0.29,
+b,inc_deg,Gilbert 2023,89.6,0.27,0.29,
+b,inc_deg,Pass 2026,89.63,0.23,0.21,
+b,inc_deg,This work (batman),89.62679402068775,0.2533859157970681,0.3388835283991653,"emcee posterior median, 16th-84th percentile"
+b,a_over_Rs,Gilbert 2020,34.8,1.9,1.9,
+b,a_over_Rs,Rodriguez 2020,34.3,1.5,1.4,
+b,a_over_Rs,This work (batman),34.65232787773952,1.3771340041441889,2.0162913605574677,"emcee posterior median, 16th-84th percentile"
+b,rho,This work (batman),7.90744223500994,0.9807158826433202,1.3015446897103908,"emcee posterior median, 16th-84th percentile"
+b,q1,This work (batman),0.4487211120614091,0.3311653157448114,0.2526448947292577,"emcee posterior median, 16th-84th percentile"
+b,q2,This work (batman),0.380044551501868,0.3467133810752276,0.2521908409780448,"emcee posterior median, 16th-84th percentile"
+b,depth_k2_ppm,This work (batman),443.01601999297066,33.035474482552786,32.67046829771448,"emcee posterior median, 16th-84th percentile"
+b,Rp_earth,This work (batman),0.9617876844059337,0.0817918772195513,0.0765184395285156,"k x R*, R* = 0.420 +/- 0.031 Rsun (Gilbert 2020) drawn per posterior sample; error dominated by R*"
+c,P,Gilbert 2020,16.051098,8.9e-05,9.2e-05,
+c,P,Rodriguez 2020,16.05111,6.2e-05,6.3e-05,
+c,P,Gilbert 2023,16.051137,2e-05,2e-05,
+c,P,Kokori 2023,16.051115,1.8e-05,1.8e-05,
+c,P,Pass 2026,16.0511039,5.6e-06,5.5e-06,
+c,P,ExoFOP,16.0511059784547,9.000038e-06,9.000038e-06,
+c,P,This work (BLS bootstrap),16.05110933475747,1.1510819025062348e-05,1.1510819025062348e-05,bootstrap over whole sectors; error = (P84 - P16)/2
+c,P,This work (batman),16.05110493684665,1.1510819025062348e-05,1.1510819025062348e-05,emcee posterior median; error = larger of fit error (white noise) and bootstrap error
+c,T0,Gilbert 2020,1340.0887000001967,0.0011,0.001,NASA Exoplanet Archive TC (BJD) minus 2457000
+c,T0,Rodriguez 2020,1548.7525599999353,0.0005,0.0005,NASA Exoplanet Archive TC (BJD) minus 2457000
+c,T0,Gilbert 2023,1821.6218099999242,0.00041,0.00042,NASA Exoplanet Archive TC (BJD) minus 2457000
+c,T0,Kokori 2023,1821.6219299999066,0.00042,0.00042,NASA Exoplanet Archive TC (BJD) minus 2457000
+c,T0,Pass 2026,1821.6219000001438,0.00041,0.00043,NASA Exoplanet Archive TC (BJD) minus 2457000
+c,T0,ExoFOP,2303.1570620001294,0.001218,0.001218,NASA Exoplanet Archive TC (BJD) minus 2457000
+c,T0,This work (BLS bootstrap),2656.278942403444,0.0005774581004516,0.0005774581004516,"BTJD, referenced to the middle of the data (not a paper's epoch)"
+c,T0,This work (batman),2656.2793772522973,0.0005774581004516,0.0005774581004516,emcee posterior median; error = larger of fit error (white noise) and bootstrap error
+c,k,Gilbert 2020,0.0574,0.0032,0.0026,
+c,k,Rodriguez 2020,0.0573,0.002,0.0018,
+c,k,Gilbert 2023,0.0565,0.0017,0.0016,
+c,k,Kokori 2023,0.0573,0.002,0.002,
+c,k,Pass 2026,0.0566,0.0012,0.0011,
+c,k,This work (batman),0.0572922191332891,0.002681298802864,0.001993648702859,"emcee posterior median, 16th-84th percentile"
+c,b,Gilbert 2020,0.904,0.016,0.024,
+c,b,Rodriguez 2020,0.893,0.017,0.021,
+c,b,Gilbert 2023,0.899,0.014,0.017,
+c,b,Pass 2026,0.8992,0.0073,0.0074,
+c,b,This work (batman),0.9010929763853924,0.0128799756721309,0.016992520040018,"emcee posterior median, 16th-84th percentile"
+c,T14_h,Gilbert 2020,1.41,0.14,0.09,
+c,T14_h,Rodriguez 2020,1.41,0.05,0.04,
+c,T14_h,Gilbert 2023,1.42,0.04,0.04,
+c,T14_h,Pass 2026,1.399,0.025,0.023,
+c,T14_h,ExoFOP,1.39682285836795,0.054549325,0.054549325,
+c,T14_h,This work (batman),1.3957489808390635,0.0352880839343325,0.0308479245279158,"emcee posterior median, 16th-84th percentile"
+c,inc_deg,Gilbert 2020,88.9,0.08,0.11,
+c,inc_deg,Rodriguez 2020,88.868,0.083,0.1,
+c,inc_deg,Gilbert 2023,88.903,0.071,0.087,
+c,inc_deg,Kokori 2023,88.868,0.083,0.1,
+c,inc_deg,Pass 2026,88.942,0.032,0.036,
+c,inc_deg,This work (batman),88.94045745019211,0.0696572914746411,0.0676922861376851,"emcee posterior median, 16th-84th percentile"
+c,a_over_Rs,Gilbert 2020,47.8,2.7,2.6,
+c,a_over_Rs,Rodriguez 2020,47.1,2.0,1.9,
+c,a_over_Rs,Kokori 2023,47.1,2.0,1.9,
+c,a_over_Rs,This work (batman),48.72505304479287,2.551036507581564,2.3193656341946536,"emcee posterior median, 16th-84th percentile"
+c,rho,This work (batman),8.493848124340786,1.405173090759277,1.1561256368009571,"emcee posterior median, 16th-84th percentile"
+c,q1,This work (batman),0.2849184988289848,0.2408443358321337,0.1789766090563484,"emcee posterior median, 16th-84th percentile"
+c,q2,This work (batman),0.4549991948457693,0.360583124625224,0.3283723624533023,"emcee posterior median, 16th-84th percentile"
+c,depth_k2_ppm,This work (batman),3282.3983741855927,314.4244798400923,224.46648221799975,"emcee posterior median, 16th-84th percentile"
+c,Rp_earth,This work (batman),2.625259639203356,0.2317433259097021,0.2130553984254959,"k x R*, R* = 0.420 +/- 0.031 Rsun (Gilbert 2020) drawn per posterior sample; error dominated by R*"
+d,P,Gilbert 2020,37.426,0.0007,0.001,
+d,P,Rodriguez 2020,37.42475,0.00036,0.0004,
+d,P,Gilbert 2023,37.42396,0.00039,0.00035,
+d,P,Pass 2026,37.423457,1.8e-05,1.7e-05,
+d,P,ExoFOP,37.4236838274161,0.00014945505,0.00014945505,
+d,P,This work (BLS bootstrap),37.423557329043,9.759197308767398e-05,9.759197308767398e-05,bootstrap over whole sectors; error = (P84 - P16)/2
+d,P,This work (batman),37.42355828517048,9.759197308767398e-05,9.759197308767398e-05,emcee posterior median; error = larger of fit error (white noise) and bootstrap error
+d,T0,Gilbert 2020,1330.4736999999732,0.0035,0.004,NASA Exoplanet Archive TC (BJD) minus 2457000
+d,T0,Rodriguez 2020,1742.1475999997929,0.0016,0.0012,NASA Exoplanet Archive TC (BJD) minus 2457000
+d,T0,Gilbert 2023,1816.995199999772,0.0011,0.0013,NASA Exoplanet Archive TC (BJD) minus 2457000
+d,T0,Pass 2026,3763.016119999811,0.00021,0.00023,NASA Exoplanet Archive TC (BJD) minus 2457000
+d,T0,ExoFOP,1330.4861550000496,0.00401265,0.00401265,NASA Exoplanet Archive TC (BJD) minus 2457000
+d,T0,This work (BLS bootstrap),2640.309704962013,0.0028423846440546,0.0028423846440546,"BTJD, referenced to the middle of the data (not a paper's epoch)"
+d,T0,This work (batman),2640.3110775019286,0.0028423846440546,0.0028423846440546,emcee posterior median; error = larger of fit error (white noise) and bootstrap error
+d,k,Gilbert 2020,0.0262,0.0014,0.0015,
+d,k,Rodriguez 2020,0.02476,0.00088,0.00089,
+d,k,Gilbert 2023,0.02339,0.00077,0.0008,
+d,k,Pass 2026,0.02559,0.00031,0.00032,
+d,k,This work (batman),0.0255764219059195,0.0009565089543868,0.0009435103711074,"emcee posterior median, 16th-84th percentile"
+d,b,Gilbert 2020,0.4,0.15,0.22,
+d,b,Rodriguez 2020,0.3,0.19,0.2,
+d,b,Gilbert 2023,0.29,0.14,0.18,
+d,b,Pass 2026,0.255,0.093,0.126,
+d,b,This work (batman),0.3176318532209884,0.1723379045961615,0.1987695731802062,"emcee posterior median, 16th-84th percentile"
+d,T14_h,Gilbert 2020,3.21,0.27,0.26,
+d,T14_h,Rodriguez 2020,3.322,0.079,0.065,
+d,T14_h,Gilbert 2023,3.314,0.067,0.055,
+d,T14_h,Pass 2026,3.3029,0.011,0.011,
+d,T14_h,ExoFOP,3.36501012488391,0.33689576,0.33689576,
+d,T14_h,This work (batman),3.236723945178245,0.1162271129448671,0.106796148896624,"emcee posterior median, 16th-84th percentile"
+d,inc_deg,Gilbert 2020,89.73,0.15,0.12,
+d,inc_deg,Rodriguez 2020,89.79,0.14,0.12,
+d,inc_deg,Gilbert 2023,89.8,0.12,0.1,
+d,inc_deg,Pass 2026,89.83,0.086,0.068,
+d,inc_deg,This work (batman),89.78848121714441,0.1351039362074289,0.1381797979030636,"emcee posterior median, 16th-84th percentile"
+d,a_over_Rs,Gilbert 2020,84.0,4.7,4.6,
+d,a_over_Rs,Rodriguez 2020,82.9,3.5,3.3,
+d,a_over_Rs,This work (batman),85.62893442683499,4.183361294415221,5.910790091334306,"emcee posterior median, 16th-84th percentile"
+d,rho,This work (batman),8.480673415657026,1.3046299460301238,1.6378200900117523,"emcee posterior median, 16th-84th percentile"
+d,q1,This work (batman),0.3432954976782105,0.3928452274359316,0.2488525947026278,"emcee posterior median, 16th-84th percentile"
+d,q2,This work (batman),0.2084289915680465,0.3176955025104342,0.1571470796243818,"emcee posterior median, 16th-84th percentile"
+d,depth_k2_ppm,This work (batman),654.1533575291378,49.8430626259202,47.373026847245,"emcee posterior median, 16th-84th percentile"
+d,Rp_earth,This work (batman),1.1694833938618183,0.0964265015012602,0.0932916500420495,"k x R*, R* = 0.420 +/- 0.031 Rsun (Gilbert 2020) drawn per posterior sample; error dominated by R*"

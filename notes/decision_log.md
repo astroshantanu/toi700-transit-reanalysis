@@ -277,3 +277,45 @@ NEXT
 2. c pass-2 BLS depth; check whether the T0 bootstrap error is limited by the BLS T0 grid.
 3. Limb-darkening priors, joint fit with shared density, blind BLS 1-60 d, injection-recovery,
    move the batman code into src/, README and figures in the repo.
+## Phase 4 complete: transit fits for b, c, d (9 Dec 2026)
+
+WHAT I DID
+- batman + emcee fits for b, c, d: 9 parameters (T0, P, k, b, rho, q1, q2, f0, lns), circular orbit, density prior 8.0 +/- 1.8 g/cm3 (Gilbert 2020), uniform Kipping q1 q2, 2-min exposure supersampled x3, 36 walkers. b 15000 steps, c 15000, d 25000.
+- Stuck-walker rule built into clean_chain(): drop walkers with acceptance < 0.1 or mean log_prob > 10 below the median. Convergence: chain/tau >= 55 (b), >= 74 (d); half-chain drift <= 0.06.
+- Posterior predictive checks for b, c, d (100 draws): data sit inside the cloud.
+- Maximum-likelihood check (Nelder-Mead from 5 starting b): k, P, T0, rho, f0 agree with posterior medians within the spread. ML b sits at the boundary 0 for b and d (b poorly constrained); ML q1 = 1.0 (edge) for d: limb darkening is not constrained by the data.
+- Planet radii: k x R*, with R* = 0.420 +/- 0.031 drawn per sample (error dominated by R*).
+- Adopted errors on P and T0 = larger of fit and bootstrap error; bootstrap won every time (b 1.8x, c 2.2x, d 1.5x).
+- Comparison workbook (TOI700_parameters.xlsx + values csv): 134 values, 92 comparisons vs Gilbert 2020, Rodriguez 2020, Gilbert 2023, Kokori 2023 (c), Pass 2026, ExoFOP.
+
+FINAL VALUES (this work; P, T0 errors are the adopted ones; T0 in BTJD at mid-data)
+  b: P 9.977216 +/- 0.000022, T0 2658.32314 +/- 0.00158, k 0.02105 +0.00077/-0.00079, b 0.23 +0.18/-0.15, T14 2.170 +0.069/-0.053 h, a/Rs 34.7 +1.4/-2.0, inc 89.63 +0.25/-0.34, rho 7.9 +1.0/-1.3, Rp 0.962 +0.082/-0.077 Re
+  c: P 16.051105 +/- 0.000012, T0 2656.27938 +/- 0.00058, k 0.05729 +0.00268/-0.00199, b 0.901 +0.013/-0.017, T14 1.396 +0.035/-0.031 h, a/Rs 48.7 +2.6/-2.3, inc 88.94 +/- 0.07, rho 8.5 +1.4/-1.2, Rp 2.625 +0.232/-0.213 Re
+  d: P 37.423558 +/- 0.000098, T0 2640.31108 +/- 0.00284, k 0.02558 +/- 0.00095, b 0.32 +0.17/-0.20, T14 3.237 +0.116/-0.107 h, a/Rs 85.6 +4.2/-5.9, inc 89.79 +/- 0.14, rho 8.5 +1.3/-1.6, Rp 1.169 +0.096/-0.093 Re
+
+COMPARISON WITH THE LITERATURE
+- 88 of 92 comparisons within 2 sigma (confirm the final count in the Compare sheet after the c fix). Outside: d period and T0 vs the two 2020 papers (-2.4, -2.9, -2.1, -3.0): the 2020 d ephemerides had drifted. d period vs Pass 2026: +1.0 sigma.
+- Period precision: 1.7-3.8x tighter than Gilbert 2023; 8-12x tighter than the 2020 papers; but 1.9x (b), 2.1x (c), 5.6x (d) LESS precise than Pass 2026.
+- Published a/Rs imply rho = 8.0 (Gilbert 2020) and 7.7 (Rodriguez 2020): their prior, so a/Rs is not independent of the density prior.
+
+SENSITIVITY TESTS ON c (density prior)
+- Default 8.0 +/- 1.8: k 0.0573, b 0.901, rho 8.5 +1.4/-1.2.
+- Gilbert 2023 prior 7.86 +/- 0.90: k 0.0573, b 0.905, rho 8.05 +/- 0.78 (one stuck walker dropped).
+- Flat prior (1-30 g/cm3): rho = 10.159082 (+4.648660/-2.317522), min chain/tau = 31, k = 0.057051
+- Conclusion: k and Rp do not depend on the density prior (shift <= 0.5%, much less than 1 sigma).
+
+PROBLEMS FOUND AND FIXED
+- Stuck walker in c's first chain (acceptance 0.01, second blob in the corner plot): fixed by the cleaning rule.
+- report() saved files without the run tag, so a sensitivity run overwrote batman_c.csv; the workbook's c row briefly held the 2023-prior values. Fixed: tag in file names plus a guard that refuses non-default priors without a tag; c regenerated from the default chain (k 0.05734 -> 0.05729 after re-cleaning).
+- run_chain had an unpacking bug (name, tag = S["name"]); fixed.
+
+DEVIATIONS FROM THE PLAN
+- Limb-darkening priors from tabulated values: NOT done. q1, q2 free (uniform). Reason: data cannot constrain them (ML q1 at the edge) and free limb darkening gives conservative errors on k. Caveat: c (b = 0.9) is the most limb-darkening-sensitive planet; the effect of a tabulated prior was not tested. Revisit in the write-up if time allows.
+- dynesty Bayes-factor comparison (optional in the plan): not done.
+
+OPEN FROM EARLIER PHASES
+- Blind BLS over 1-60 d (Phase 3).
+- One-page "what is already known" summary (Phase 1).
+- Time system of each paper (BJD vs BJD_TDB; ~69 s offset).
+
+NEXT: Phase 5 (accuracy and precision): injection-recovery, precision vs number of transits, written explanation of the differences with the literature.
